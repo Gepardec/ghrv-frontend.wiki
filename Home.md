@@ -21,7 +21,7 @@ The data coming from the AWS Lambda function may contain gaps, because a repo do
 # Environment
 ## Workflow
 - The application runs in Chromium browser on a Raspberry Pi attached to monitor in Gepardec's Vienna HQ. 
-- As soon as the Raspberry boots, Chromium will automatically open up [gepardec.github.io/ghrv-frontend](https://aslary.github.io/ghrv-frontend).
+- As soon as the Raspberry boots, Chromium will automatically open up [gepardec.github.io/ghrv-frontend](https://gepardec.github.io/ghrv-frontend).
 - After that the Raspberry starts a cron job that refreshes the Chromium browser window every morning.
 - When the first employee enters the office he we will see the view data from yesterday until one month past.
 
