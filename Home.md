@@ -55,7 +55,7 @@ Here is an example configuration for the Raspberry Pi 3 with:
 5. Make it executeable:<br>
 `chmod +x ./refresh_chromium`
 
-6. Create crontab entry to run ~/refresh_chrome script every day at 5:30 AM:<br>
+6. Create crontab entry to run `~/refresh_chrome` script every day at 5:30 AM:<br>
 `crontab -e`
 
 7. Then type (DISPLAY=:0 is needed for xdotool):<br>
