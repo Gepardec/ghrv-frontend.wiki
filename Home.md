@@ -46,7 +46,7 @@ Here is an example configuration for the Raspberry Pi 3 with:
 2. At `~/.config/lxsession/LXDE-pi` (create folders if they don't exist) create startup script that starts Chromium at specific URL:<br>
 `echo 'chromium-browser --start-fullscreen https://gepardec.github.io/ghrv-frontend' > autostart`
 
-3. Go back to home:
+3. Go back to home:<br>
 `cd`
 
 4. Create script that refreshes chromium window:<br>
