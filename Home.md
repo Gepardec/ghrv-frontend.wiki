@@ -31,6 +31,39 @@ Do the following configuration:
 - Configure a startup script that runs Chromium and opens your GitHub Pages deployment.
 - Configure a cron job (e. g. using crontab) that refreshes the Chromium window every X time units, or at (a) specific time(s).<br>You can for example use xdotool on POSIX systems for this.
 
+### Sample
+Here is an example configuration for the Raspberry Pi 3 with: 
+- Raspian LXDE Desktop
+- Chromium Browser
+- APT Package Manager
+
+1. Install mandatory packages:<br> 
+`sudo apt-get update -y`<br>
+`sudo apt-get install -y cron`<br>
+`sudo apt-get install -y xdotool`<br>
+`sudo apt-get install -y chromium-browser`<br>
+
+2. At `~/.config/lxsession/LXDE-pi` (create folders if they don't exist) create startup script that starts Chromium at specific URL:<br>
+`echo 'chromium-browser --start-fullscreen https://gepardec.github.io/ghrv-frontend' > autostart`
+
+3. Go back to home:
+`cd`
+
+4. Create script that refreshes chromium window:<br>
+`echo $'#!/bin/bash\nWID=$(xdotool search --onlyvisible --class chromium | head -1)\nxdotool windowactivate ${WID}\nxdotool key ctrl+F5\necho ($date -u) "Refreshed Chromium Webbrowser with WID " ${WID} >> ~/chromium_refresh_log' > refresh_chromium`
+
+5. Make it executeable:<br>
+`chmod +x ./refresh_chromium`
+
+6. Create crontab entry to run ~/refresh_chrome script every day at 5:30 AM:<br>
+`crontab -e`
+
+7. Then type (DISPLAY=:0 is needed for xdotool):<br>
+`30 5 * * * DISPLAY=:0 ~/refresh_chromium`
+
+8. To disable screen sleep, have a look at the settings in:<br>
+`sudo raspi-config`
+
 # Release management
 ## GitHub Pages
 When pushes occur on the master branch the Angular application will be built and deployed to the gh-pages branch. This branch gets deleted and re-built every time a push to master occurs, to reduce file size, as this branch contains compiled binaries.
