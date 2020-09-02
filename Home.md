@@ -70,3 +70,12 @@ When pushes occur on the master branch the Angular application will be built and
 
 ## CI/CD
 For automated deployment the team uses GitHub actions.
+
+## Secrets
+For every repository, GitHub automatically generates a `GITHUB_TOKEN`, which is not to be confused with [OAuth/Personal Access Tokens](https://github.com/settings/tokens). The difference to `OAuth/personal access tokens` is, that the `GITHUB_TOKEN` only works with its repository and is mainly intended for _GitHub Actions Workflows_ while a `personal access token` can be used more widely, e. g. when working with the GitHub REST API or to authenticate without username/password. 
+
+If you have a look at the `.github/workflows/main.yml` file, you'll see that the [plugin](https://github.com/JamesIves/github-pages-deploy-action) used for the automatic `gh-pages` branch generation needs access to the repository. The `GITHUB_TOKEN `comes in very handy, since you don't have to provide the plugin with a personal access token of your account, which could be used for malicious purposes.
+
+### Articles
+- Read more about the `GITHUB_TOKEN` [here](https://docs.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token).
+- Read more about `personal access tokens` [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
